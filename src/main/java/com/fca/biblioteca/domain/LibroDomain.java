@@ -14,7 +14,6 @@ public class LibroDomain {
     @Autowired
     private LibroRepository libroRepository;
 
-    //Método para buscar libros por título y edición
     public List<Libro> buscarLibroPorTitulo(String titulo, String edicion) {
 
         if(titulo == null || edicion == null || titulo.isEmpty() || edicion.isEmpty()){
