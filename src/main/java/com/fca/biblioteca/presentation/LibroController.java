@@ -25,6 +25,12 @@ public class LibroController {
         return libroDomain.buscarLibroPorTitulo(titulo, edicion);
     }
 
+    @RequestMapping(value = "/librosTodos", method = RequestMethod.GET)
+    @ResponseBody
+    public List<Libro> buscarLibrosPorTituloTodos(@RequestParam String titulo, @RequestParam String edicion) {
+        return libroDomain.buscarLibroPorTituloTodos(titulo, edicion);
+    }
+
     @RequestMapping(value = "/todos", method = RequestMethod.GET)
     @ResponseBody
     public List<Libro> buscarTodos() {

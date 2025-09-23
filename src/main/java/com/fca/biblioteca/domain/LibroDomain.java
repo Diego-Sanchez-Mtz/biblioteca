@@ -14,6 +14,7 @@ public class LibroDomain {
     @Autowired
     private LibroRepository libroRepository;
 
+    //Método para buscar libros por título y edición
     public List<Libro> buscarLibroPorTitulo(String titulo, String edicion) {
 
         if(titulo == null || edicion == null || titulo.isEmpty() || edicion.isEmpty()){
@@ -24,6 +25,27 @@ public class LibroDomain {
                 libro != null &&
                 libro.getTitulo().equals(titulo) &&
                 libro.getEdicion().equals(edicion);
+
+        Predicate <Libro> disponible = libro ->
+                libro != null &&
+                libro.getExistencia() > 0;
+
+        return libroRepository.findAll()//SELECT * FROM libro; hasta .findAll()
+                .stream() //for(int = 0; i < libros.size(); i++) {libros.get(i)}
+                .filter(filtroLibro.and(disponible))//if (libro.getTitulo.equals...  El predicate va en este nivel
+                .collect(Collectors.toList()); //Si cumple las condiciones, agrega el libro a la lista
+    }
+
+    public List<Libro> buscarLibroPorTituloTodos(String titulo, String edicion) {
+
+        if(titulo == null || edicion == null || titulo.isEmpty() || edicion.isEmpty()){
+            return new ArrayList<>();
+        }
+
+        Predicate<Libro> filtroLibro = libro ->
+                libro != null &&
+                        libro.getTitulo().equals(titulo) &&
+                        libro.getEdicion().equals(edicion);
 
         return libroRepository.findAll()//SELECT * FROM libro; hasta .findAll()
                 .stream() //for(int = 0; i < libros.size(); i++) {libros.get(i)}
