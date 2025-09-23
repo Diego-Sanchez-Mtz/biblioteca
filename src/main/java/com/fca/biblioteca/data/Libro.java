@@ -12,7 +12,7 @@ import java.time.Year;
 
 public class Libro {
     @Id
-    @Column(name= "idLibro")
+    @Column(name= "idlibro")
     private int idLibro;
     @Column(name="titulo")
     private String titulo;

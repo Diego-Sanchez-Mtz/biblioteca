@@ -4,7 +4,6 @@ import com.fca.biblioteca.data.Libro;
 import com.fca.biblioteca.data.LibroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -26,13 +25,23 @@ public class LibroDomain {
                 libro.getTitulo().equals(titulo) &&
                 libro.getEdicion().equals(edicion);
 
-        Predicate <Libro> disponibilidad = libro ->
-                libro != null &&
-                libro.getExistencia() > 0;
-
         return libroRepository.findAll()//SELECT * FROM libro; hasta .findAll()
                 .stream() //for(int = 0; i < libros.size(); i++) {libros.get(i)}
-                .filter(filtroLibro.and(disponibilidad))//if (libro.getTitulo.equals...  El predicate va en este nivel
+                .filter(filtroLibro)//if (libro.getTitulo.equals...  El predicate va en este nivel
                 .collect(Collectors.toList()); //Si cumple las condiciones, agrega el libro a la lista
+    }
+
+    public List<Libro> buscarTodos(){
+        return libroRepository.findAll();
+    }
+
+    public List<Libro> buscarLibrosDisponibles(){
+        Predicate <Libro> disponibilidad = libro ->
+                libro != null && libro.getExistencia() > 0;
+
+        return libroRepository.findAll()
+                .stream()
+                .filter(disponibilidad)
+                .collect(Collectors.toList());
     }
 }
